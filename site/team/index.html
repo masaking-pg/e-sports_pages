@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS Gaming | Genestate e-Sports Team</title>
+  <meta name="description" content="GS Gaming — Genestate のプロ e-Sports チーム公式ページ。Rise as One." />
+  <meta property="og:title" content="GS Gaming | Genestate e-Sports Team" />
+  <meta property="og:description" content="Rise as One. — GS Gaming 公式ページ" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="GS Gaming home">
+        <img src="../assets/img/gs-logo-horizontal.png" alt="GS Gaming" class="brand-logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+        <span class="wordmark" style="display:none"><b>GS<span class="accent"> GAMING</span></b></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about">ABOUT</a>
+        <a href="#members">MEMBERS</a>
+        <a href="#schedule">SCHEDULE</a>
+        <a href="#news">NEWS</a>
+        <a href="../esports/">事業について</a>
+        <a href="#contact" class="nav-cta">CONTACT</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="glow"></span>
+      <canvas class="hero-particles" id="heroParticles"></canvas>
+      <span class="grid"></span>
+      <span class="vignette"></span>
+      <span class="grain"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="hero-eyebrow intro intro-1"><span class="tick"></span>GENESTATE &nbsp;/&nbsp; PRO e-SPORTS TEAM</p>
+      <h1 class="hero-title intro intro-2">
+        <img src="../assets/img/gs-logo-vertical.png" alt="GS Gaming" class="hero-logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="hero-wordmark" style="display:none"><span class="l1">GS</span><span class="l2">GAMING</span></span>
+      </h1>
+      <p class="hero-tagline intro intro-3" id="heroTagline"></p>
+      <div class="hero-actions intro intro-4">
+        <a href="#members" class="btn btn-primary">MEMBERS</a>
+        <a href="#contact" class="btn btn-ghost">CONTACT</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="scroll down"><span></span></a>
+  </section>
+
+  <main>
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">01</span><h2 class="section-title">ABOUT</h2></div>
+        <div class="about-grid">
+          <p class="about-lead" data-reveal id="aboutDesc"></p>
+          <ul class="about-stats" data-reveal>
+            <li><span class="stat-label">FOUNDED</span><span class="stat-value" id="statFounded">—</span></li>
+            <li><span class="stat-label">REGION</span><span class="stat-value" id="statRegion">—</span></li>
+            <li><span class="stat-label">MEMBERS</span><span class="stat-value" id="statMembers">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section class="section" id="members">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">02</span><h2 class="section-title">MEMBERS</h2></div>
+        <div class="member-grid" id="memberGrid"></div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">03</span><h2 class="section-title">SCHEDULE</h2></div>
+        <div class="schedule-list" id="scheduleList"></div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="section" id="news">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">04</span><h2 class="section-title">NEWS</h2></div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">05</span><h2 class="section-title">CONTACT</h2></div>
+        <div class="contact-box" data-reveal>
+          <p class="contact-note" id="contactNote"></p>
+          <a class="btn btn-primary" id="contactBtn" href="#">GET IN TOUCH</a>
+          <ul class="social-row" id="socialRow"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#top" class="brand brand--sm">
+        <img src="../assets/img/gs-logo-horizontal.png" alt="GS Gaming" class="brand-logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+        <span class="wordmark" style="display:none"><b>GS<span class="accent"> GAMING</span></b></span>
+      </a>
+      <nav class="footer-links">
+        <a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#schedule">SCHEDULE</a><a href="#news">NEWS</a><a href="../esports/">事業について</a>
+      </nav>
+      <p class="copy">&copy; <span id="year"></span> GS Gaming / Genestate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
