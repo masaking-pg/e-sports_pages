@@ -146,36 +146,51 @@ img { max-width: 100%; display: block; }
 .whales { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 .whale { position: absolute; left: 0; will-change: transform; }
 .whale svg { display: block; width: 100%; height: auto; overflow: visible; }
-.whale .whale-body > path:not(.eye) {
-  fill: rgba(201,162,75,.16);
-  stroke: rgba(230,200,120,.38); stroke-width: 2;
-  filter: drop-shadow(0 12px 44px rgba(201,162,75,.12));
+.whale .body, .whale .fin, .whale .fluke {
+  stroke: rgba(230,200,120,.42); stroke-width: 2;
+  filter: drop-shadow(0 14px 48px rgba(201,162,75,.14));
 }
+.whale .groove { fill: none; stroke: rgba(230,200,120,.26); stroke-width: 1.4; }
 .whale .eye { fill: #05060a; }
-.whale .fluke { transform-box: fill-box; transform-origin: left center; animation: fluke 3.4s ease-in-out infinite; }
-@keyframes fluke { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+.whale .fluke { transform-box: fill-box; transform-origin: left center; animation: fluke 3.6s ease-in-out infinite; }
+@keyframes fluke { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
 
-.whale-far { top: 18%; width: 560px; opacity: .55; animation: swim-far 46s linear infinite; }
-.whale-far .whale-body > path:not(.eye) { fill: rgba(201,162,75,.09); stroke: rgba(230,200,120,.2); stroke-width: 2; }
-.whale-near { top: 44%; width: 900px; opacity: .9; animation: swim-near 34s linear infinite; }
+.whale-far { top: 16%; width: 540px; opacity: .55; animation: swim-far 50s linear infinite; }
+.whale-near { top: 42%; width: 920px; opacity: .95; animation: swim-near 38s linear infinite; }
 
 @keyframes swim-far {
-  0%   { transform: translateX(110vw) translateY(0) scaleX(1); }
-  49%  { transform: translateX(-62vw) translateY(-14px) scaleX(1); }
-  50%  { transform: translateX(-62vw) translateY(-14px) scaleX(-1); }
-  99%  { transform: translateX(110vw) translateY(10px) scaleX(-1); }
-  100% { transform: translateX(110vw) translateY(0) scaleX(1); }
+  0%   { transform: translateX(112vw) translateY(0) rotate(2deg) scaleX(1); }
+  49%  { transform: translateX(-64vw) translateY(-18px) rotate(-2deg) scaleX(1); }
+  50%  { transform: translateX(-64vw) translateY(-18px) rotate(-2deg) scaleX(-1); }
+  99%  { transform: translateX(112vw) translateY(12px) rotate(2deg) scaleX(-1); }
+  100% { transform: translateX(112vw) translateY(0) rotate(2deg) scaleX(1); }
 }
 @keyframes swim-near {
-  0%    { transform: translateX(-85vw) translateY(0) scaleX(-1); }
-  50%   { transform: translateX(120vw) translateY(-18px) scaleX(-1); }
-  50.01%{ transform: translateX(120vw) translateY(-18px) scaleX(1); }
-  100%  { transform: translateX(-85vw) translateY(0) scaleX(1); }
+  0%    { transform: translateX(-88vw) translateY(10px) rotate(-2deg) scaleX(-1); }
+  25%   { transform: translateX(10vw) translateY(-14px) rotate(2.5deg) scaleX(-1); }
+  50%   { transform: translateX(122vw) translateY(-6px) rotate(-1deg) scaleX(-1); }
+  50.01%{ transform: translateX(122vw) translateY(-6px) rotate(1deg) scaleX(1); }
+  75%   { transform: translateX(10vw) translateY(-16px) rotate(-2.5deg) scaleX(1); }
+  100%  { transform: translateX(-88vw) translateY(10px) rotate(2deg) scaleX(1); }
+}
+
+/* 気泡 */
+.bubbles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bubbles span {
+  position: absolute; bottom: -24px; width: var(--s,6px); height: var(--s,6px); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.5), rgba(201,162,75,.22) 60%, transparent 72%);
+  opacity: 0; animation: bubble-rise var(--d,16s) linear infinite; animation-delay: var(--delay,0s);
+}
+@keyframes bubble-rise {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  12%  { opacity: .65; }
+  88%  { opacity: .45; }
+  100% { transform: translateY(-88vh) translateX(18px); opacity: 0; }
 }
 
 @media (max-width: 760px) {
-  .whale-near { width: 660px; top: 52%; }
-  .whale-far { width: 420px; }
+  .whale-near { width: 680px; top: 50%; }
+  .whale-far { width: 400px; }
 }
 
 /* ---- イントロ ---- */
