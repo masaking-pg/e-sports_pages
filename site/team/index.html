@@ -35,11 +35,34 @@
   </header>
 
   <!-- Hero -->
-  <section class="hero" id="top">
+  <section class="hero hero--sea" id="top">
     <div class="hero-bg" aria-hidden="true">
-      <span class="glow"></span>
+      <span class="sea-depth"></span>
+      <span class="rays"></span>
+      <div class="whales">
+        <div class="whale whale-far">
+          <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+            <g class="whale-body">
+              <path d="M70 214 C140 150 260 126 430 130 C600 134 740 150 828 192 C808 210 808 232 828 250 C740 292 600 308 430 312 C260 316 140 292 70 228 C58 222 58 220 70 214 Z"/>
+              <path class="fluke" d="M812 150 C878 118 940 94 988 90 C958 120 940 150 912 178 C946 190 970 208 988 234 C936 226 874 210 812 178 C798 170 798 158 812 150 Z"/>
+              <path d="M330 252 C320 298 300 328 268 348 C300 332 344 308 374 276 Z"/>
+              <circle class="eye" cx="150" cy="206" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="whale whale-near">
+          <svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+            <g class="whale-body">
+              <path d="M70 214 C140 150 260 126 430 130 C600 134 740 150 828 192 C808 210 808 232 828 250 C740 292 600 308 430 312 C260 316 140 292 70 228 C58 222 58 220 70 214 Z"/>
+              <path class="fluke" d="M812 150 C878 118 940 94 988 90 C958 120 940 150 912 178 C946 190 970 208 988 234 C936 226 874 210 812 178 C798 170 798 158 812 150 Z"/>
+              <path d="M330 252 C320 298 300 328 268 348 C300 332 344 308 374 276 Z"/>
+              <circle class="eye" cx="150" cy="206" r="7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
       <canvas class="hero-particles" id="heroParticles"></canvas>
-      <span class="grid"></span>
+      <span class="glow"></span>
       <span class="vignette"></span>
       <span class="grain"></span>
     </div>
