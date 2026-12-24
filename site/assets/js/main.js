@@ -23,14 +23,12 @@
   /* ---------- Team: 基本情報 ---------- */
   function renderTeam() {
     const t = D.team || {};
-    if ($("#heroTagline")) $("#heroTagline").textContent = t.tagline || "";
-    if ($("#aboutDesc")) $("#aboutDesc").textContent = t.description || "";
-    if ($("#statFounded")) $("#statFounded").textContent = t.founded || "—";
-    if ($("#statRegion")) $("#statRegion").textContent = t.region || "—";
+    if ($("#statFounded") && t.founded) $("#statFounded").textContent = t.founded;
+    if ($("#statRegion") && t.region) $("#statRegion").textContent = t.region;
     if ($("#statMembers")) $("#statMembers").textContent = (D.members || []).length || "—";
   }
 
-  /* ---------- Team: メンバー ---------- */
+  /* ---------- Team: メンバー（未取得の項目は非表示）---------- */
   function renderMembers() {
     const grid = $("#memberGrid");
     if (!grid) return;
@@ -39,11 +37,21 @@
       .map((m, i) => {
         const idx = String(i + 1).padStart(2, "0");
         const socials = Object.entries(m.socials || {})
-          .filter(([k]) => ICONS[k])
+          .filter(([k, v]) => ICONS[k] && v && v !== "#")
           .map(([k, url]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${k}">${icon(k)}</a>`)
           .join("");
         const initial = (m.name || "?").charAt(0).toUpperCase();
         const hasImg = !!m.image;
+        const rolePill = m.role ? `<span class="member-role">${m.role}</span>` : "";
+        const rows = [];
+        if (m.game) rows.push(`<div class="mrow"><dt>TITLE</dt><dd>${m.game}</dd></div>`);
+        if (m.role) rows.push(`<div class="mrow"><dt>ROLE</dt><dd>${m.role}</dd></div>`);
+        if (m.playstyle) rows.push(`<div class="mrow"><dt>STYLE</dt><dd>${m.playstyle}</dd></div>`);
+        if (Array.isArray(m.achievements) && m.achievements.length)
+          rows.push(`<div class="mrow"><dt>RESULTS</dt><dd>${m.achievements.join("<br>")}</dd></div>`);
+        const detail = (rows.length || m.message)
+          ? `<div class="member-detail">${rows.join("")}${m.message ? `<p class="member-message">${m.message}</p>` : ""}</div>`
+          : "";
         const photo = hasImg
           ? `<img src="${m.image}" alt="${m.name}" loading="lazy"
                   onerror="this.closest('.member-card').classList.add('no-img')">
@@ -53,53 +61,27 @@
           <article class="member-card ${hasImg ? "" : "no-img"}" data-reveal>
             <div class="member-photo">
               <span class="member-index">${idx}</span>
-              <span class="member-role">${m.role || "Player"}</span>
+              ${rolePill}
               ${photo}
               <span class="member-accent-bar"></span>
             </div>
             <div class="member-foot">
-              <div class="member-id">
-                <span class="member-name">${m.name || ""}</span>
-                <span class="member-kana">${m.kana || ""}</span>
-              </div>
-              <div class="member-socials">${socials}</div>
+              <div class="member-id"><span class="member-name">${m.name || ""}</span><span class="member-kana">${m.kana || ""}</span></div>
+              ${socials ? `<div class="member-socials">${socials}</div>` : ""}
             </div>
+            ${detail}
           </article>`;
       })
       .join("");
   }
 
-  /* ---------- Team: スケジュール ---------- */
-  function renderSchedule() {
-    const box = $("#scheduleList");
-    if (!box) return;
-    const list = D.schedule || [];
-    if (!list.length) {
-      box.innerHTML = `<div class="empty-note" data-reveal>試合・配信スケジュールは準備中です。決まり次第こちらに掲載します。</div>`;
-      return;
-    }
-    box.innerHTML = list
-      .map((s) => {
-        const [y, mo, da] = (s.date || "").split("-");
-        const status = s.status === "done" ? "done" : "upcoming";
-        const statusLabel = status === "done" ? "RESULT" : "UPCOMING";
-        return `
-          <div class="schedule-item" data-reveal>
-            <div class="sch-date">${mo || ""}/${da || ""}<small>${y || ""} ${s.time || ""}</small></div>
-            <div><div class="sch-title">${s.title || ""}</div><div class="sch-opp">${s.opponent || ""}</div></div>
-            <span class="sch-status ${status}">${statusLabel}</span>
-          </div>`;
-      })
-      .join("");
-  }
-
-  /* ---------- Team: ニュース ---------- */
+  /* ---------- Team: ニュース（確定情報のみ）---------- */
   function renderNews() {
     const box = $("#newsList");
     if (!box) return;
     const list = D.news || [];
     if (!list.length) {
-      box.innerHTML = `<div class="empty-note" data-reveal>お知らせはまだありません。</div>`;
+      box.innerHTML = `<div class="empty-note">現在、公開中のお知らせはありません。最新情報が決まり次第、こちらに掲載します。</div>`;
       return;
     }
     box.innerHTML = list
@@ -107,24 +89,51 @@
         (n) => `
           <div class="news-item" data-reveal>
             <time class="news-date">${n.date || ""}</time>
-            <span class="news-tag">${n.tag || "News"}</span>
+            <span class="news-tag">${n.category || n.tag || "NEWS"}</span>
             <div><div class="news-title">${n.title || ""}</div><div class="news-body">${n.body || ""}</div></div>
           </div>`
       )
       .join("");
   }
 
+  /* ---------- Team: スポンサー（承認・ロゴ受領済みのみ表示）---------- */
+  function renderSponsors() {
+    const list = (D.sponsors || []).filter((s) => s && s.public && s.logo);
+    const strip = $("#sponsorStrip");
+    const stripList = $("#sponsorStripList");
+    const grid = $("#sponsorGrid");
+    if (!list.length) {
+      if (strip) strip.style.display = "none";
+      if (grid) grid.style.display = "none";
+      return;
+    }
+    const cell = (s, cls) => {
+      const img = `<img src="${s.logo}" alt="${s.name || ""}" loading="lazy">`;
+      return s.url
+        ? `<${cls==='li'?'li':'div'} class="sp"><a href="${s.url}" target="_blank" rel="noopener">${img}</a></${cls==='li'?'li':'div'}>`
+        : `<${cls==='li'?'li':'div'} class="sp">${img}</${cls==='li'?'li':'div'}>`;
+    };
+    if (strip && stripList) { stripList.innerHTML = list.map((s) => cell(s, "li")).join(""); strip.style.display = ""; }
+    if (grid) { grid.innerHTML = list.map((s) => cell(s, "div")).join(""); grid.style.display = ""; }
+  }
+
+  /* ---------- SNS（設定済みのみ・contact/footer共通）---------- */
+  function renderSocials() {
+    const html = (D.socials || [])
+      .filter((s) => s && s.url && s.url !== "#")
+      .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}<span>${s.label || ""}</span></a></li>`)
+      .join("");
+    ["#socialRow", "#socialRowFooter"].forEach((sel) => {
+      const el = $(sel);
+      if (el) { el.innerHTML = html; el.style.display = html ? "" : "none"; }
+    });
+  }
+
   /* ---------- Team: お問い合わせ ---------- */
   function renderContact() {
     const c = D.contact || {};
-    if ($("#contactNote")) $("#contactNote").textContent = c.note || "";
     if ($("#contactBtn") && c.email) $("#contactBtn").href = "mailto:" + c.email;
-    const row = $("#socialRow");
-    if (row) {
-      row.innerHTML = (D.socials || [])
-        .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}<span>${s.label}</span></a></li>`)
-        .join("");
-    }
+    renderSocials();
   }
 
   /* ---------- 共通 UI ---------- */
@@ -265,8 +274,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     renderTeam();
     renderMembers();
-    renderSchedule();
     renderNews();
+    renderSponsors();
     renderContact();
     initUI();
     initParticles();

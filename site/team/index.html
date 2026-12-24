@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GS Gaming | Genestate e-Sports Team</title>
-  <meta name="description" content="GS Gaming — Genestate のプロ e-Sports チーム公式ページ。Rise as One." />
+  <meta name="description" content="GS Gaming — 株式会社ジーンステイトが運営する e-Sports チーム公式サイト。Rise as One." />
   <meta property="og:title" content="GS Gaming | Genestate e-Sports Team" />
-  <meta property="og:description" content="Rise as One. — GS Gaming 公式ページ" />
+  <meta property="og:description" content="RISE AS ONE. — それぞれの挑戦を、ひとつの力に。" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,16 +23,16 @@
       <nav class="nav" id="nav">
         <a href="#about">ABOUT</a>
         <a href="#members">MEMBERS</a>
-        <a href="#schedule">SCHEDULE</a>
         <a href="#news">NEWS</a>
-        <a href="../esports/">事業について</a>
+        <a href="#sponsors">SPONSORS</a>
+        <a href="../esports/">eスポーツ事業</a>
         <a href="#contact" class="nav-cta">CONTACT</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- ===== HERO ===== -->
   <section class="hero hero--esports" id="top">
     <div class="hero-bg" aria-hidden="true">
       <span class="glow"></span>
@@ -57,66 +57,131 @@
     <span class="hud-c bl" aria-hidden="true"></span>
     <span class="hud-c br" aria-hidden="true"></span>
     <div class="wrap hero-inner">
-      <p class="hero-eyebrow intro intro-1"><span class="tick"></span>GENESTATE &nbsp;/&nbsp; PRO e-SPORTS TEAM</p>
+      <p class="hero-eyebrow intro intro-1"><span class="tick"></span>GENESTATE &nbsp;/&nbsp; ESPORTS TEAM</p>
       <h1 class="hero-title intro intro-2">
         <img src="../assets/img/gs-logo-vertical.png" alt="GS Gaming" class="hero-logo">
       </h1>
-      <p class="hero-tagline intro intro-3" id="heroTagline"></p>
+      <p class="hero-tagline intro intro-3">RISE AS ONE.</p>
+      <p class="hero-lines intro intro-3">それぞれの挑戦を、ひとつの力に。<br>ゲームを通じて、可能性を広げる。</p>
       <div class="hero-actions intro intro-4">
-        <a href="#members" class="btn btn-primary">MEMBERS</a>
-        <a href="#contact" class="btn btn-ghost">CONTACT</a>
+        <a href="#about" class="btn btn-primary">ABOUT US</a>
+        <a href="#members" class="btn btn-ghost">MEMBERS</a>
       </div>
     </div>
     <a href="#about" class="scroll-hint" aria-label="scroll down"><span></span></a>
   </section>
 
+  <!-- ===== SPONSOR LOGOS（登録時のみ表示）===== -->
+  <section class="sponsor-strip" id="sponsorStrip" style="display:none">
+    <div class="wrap">
+      <p class="strip-label">OFFICIAL PARTNERS</p>
+      <ul class="strip-logos" id="sponsorStripList"></ul>
+    </div>
+  </section>
+
   <main>
-    <!-- About -->
+    <!-- ===== 01 ABOUT ===== -->
     <section class="section" id="about">
       <div class="wrap">
         <div class="section-head" data-reveal><span class="section-no">01</span><h2 class="section-title">ABOUT</h2></div>
         <div class="about-grid">
-          <p class="about-lead" data-reveal id="aboutDesc"></p>
+          <div data-reveal>
+            <p class="lead-heading">ゲームの可能性を、もっと広く。</p>
+            <div class="rich">
+              <p>GS Gamingは、株式会社ジーンステイトが運営するeスポーツチームです。</p>
+              <p>ゲームへの情熱を原動力に、一人ひとりの個性や能力を活かし、チームとしてさらなる高みを目指します。</p>
+              <p>競技シーンへの挑戦はもちろん、eスポーツを通じた交流や新たな価値の創造にも取り組み、選手、ファン、パートナー企業とともに成長していくチームを目指しています。</p>
+              <p>私たちの挑戦は、ここから始まります。</p>
+            </div>
+          </div>
           <ul class="about-stats" data-reveal>
-            <li><span class="stat-label">FOUNDED</span><span class="stat-value" id="statFounded">—</span></li>
-            <li><span class="stat-label">REGION</span><span class="stat-value" id="statRegion">—</span></li>
-            <li><span class="stat-label">MEMBERS</span><span class="stat-value" id="statMembers">—</span></li>
+            <li><span class="stat-label">FOUNDED</span><span class="stat-value" id="statFounded">2025</span></li>
+            <li><span class="stat-label">REGION</span><span class="stat-value" id="statRegion">JAPAN</span></li>
+            <li><span class="stat-label">PLAYERS</span><span class="stat-value" id="statMembers">3</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Members -->
+    <!-- ===== 02 OUR VISION ===== -->
+    <section class="section" id="vision">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">02</span><h2 class="section-title">OUR VISION</h2></div>
+        <div class="vision-top" data-reveal>
+          <p class="lead-heading">eスポーツを、新たな挑戦の舞台に。</p>
+          <div class="rich">
+            <p>ゲームには、年齢や経歴、環境を越えて、人と人をつなぐ力があります。</p>
+            <p>私たちは、eスポーツに真剣に向き合い、競技としての魅力を発信するとともに、ゲームを通じて新しい挑戦や可能性が生まれる環境をつくっていきます。</p>
+          </div>
+        </div>
+        <div class="pillars">
+          <div class="pillar" data-reveal><span class="pillar-no">01</span><h3>CHALLENGE</h3><p>現状に満足せず、さらなる高みへ挑戦し続ける。</p></div>
+          <div class="pillar" data-reveal><span class="pillar-no">02</span><h3>TEAMWORK</h3><p>互いの個性を尊重し、チームとして成長する。</p></div>
+          <div class="pillar" data-reveal><span class="pillar-no">03</span><h3>COMMUNITY</h3><p>ゲームを通じて人とつながり、eスポーツの魅力を広げる。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 MEMBERS ===== -->
     <section class="section" id="members">
       <div class="wrap">
-        <div class="section-head" data-reveal><span class="section-no">02</span><h2 class="section-title">MEMBERS</h2></div>
+        <div class="section-head" data-reveal><span class="section-no">03</span><h2 class="section-title">MEMBERS</h2></div>
+        <div class="section-intro" data-reveal>
+          <p class="lead-heading">個性が集い、チームになる。</p>
+          <p class="rich"><span>GS Gamingに所属する選手たち。それぞれの強みと個性を活かし、チームとして新たなステージへ挑戦します。</span></p>
+        </div>
         <div class="member-grid" id="memberGrid"></div>
       </div>
     </section>
 
-    <!-- Schedule -->
-    <section class="section" id="schedule">
-      <div class="wrap">
-        <div class="section-head" data-reveal><span class="section-no">03</span><h2 class="section-title">SCHEDULE</h2></div>
-        <div class="schedule-list" id="scheduleList"></div>
-      </div>
-    </section>
-
-    <!-- News -->
+    <!-- ===== 04 NEWS ===== -->
     <section class="section" id="news">
       <div class="wrap">
         <div class="section-head" data-reveal><span class="section-no">04</span><h2 class="section-title">NEWS</h2></div>
+        <p class="section-lead" data-reveal>GS Gamingの活動情報、大会出場情報、イベント、パートナーシップに関するお知らせをお届けします。</p>
         <div class="news-list" id="newsList"></div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- ===== 05 SPONSORS & PARTNERS ===== -->
+    <section class="section" id="sponsors">
+      <div class="wrap">
+        <div class="section-head" data-reveal><span class="section-no">05</span><h2 class="section-title">SPONSORS &amp; PARTNERS</h2></div>
+        <div class="about-grid">
+          <div data-reveal>
+            <p class="lead-heading">ともに挑戦し、未来を切り拓く。</p>
+            <div class="rich">
+              <p>GS Gamingは、私たちの活動や理念に共感いただけるパートナー企業とともに、eスポーツの新たな可能性を追求していきます。</p>
+              <p>競技活動や情報発信、イベントなどを通じて、企業とチーム、そしてファンをつなぎ、互いに価値を創造できるパートナーシップを目指します。</p>
+            </div>
+          </div>
+          <div class="recruit-box" data-reveal>
+            <h3>スポンサーシップについて</h3>
+            <p>GS Gamingでは、チーム活動をご支援いただけるスポンサー企業を募集しています。</p>
+            <p>チームとのスポンサー契約、イベントでの協業、プロモーションなど、さまざまな形でのお取り組みについてご相談を承ります。</p>
+            <a href="#contact" class="btn btn-primary">スポンサーシップに関するお問い合わせ</a>
+          </div>
+        </div>
+        <!-- 承認済みスポンサーのみ表示（未登録時は非表示） -->
+        <div class="sponsor-grid" id="sponsorGrid" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- ===== 06 CONTACT ===== -->
     <section class="section" id="contact">
       <div class="wrap">
-        <div class="section-head" data-reveal><span class="section-no">05</span><h2 class="section-title">CONTACT</h2></div>
-        <div class="contact-box" data-reveal>
-          <p class="contact-note" id="contactNote"></p>
-          <a class="btn btn-primary" id="contactBtn" href="#">GET IN TOUCH</a>
+        <div class="section-head" data-reveal><span class="section-no">06</span><h2 class="section-title">CONTACT</h2></div>
+        <div class="contact-wrap" data-reveal>
+          <p class="lead-heading">新たな可能性を、ともに。</p>
+          <p class="rich"><span>GS Gamingへのお問い合わせは、こちらからご連絡ください。</span></p>
+          <ul class="contact-types">
+            <li>スポンサーシップ・パートナーシップ</li>
+            <li>イベント出演・大会参加</li>
+            <li>商品PR・プロモーション</li>
+            <li>メディア取材・各種掲載</li>
+            <li>その他のチーム活動に関するお問い合わせ</li>
+          </ul>
+          <a class="btn btn-primary" id="contactBtn" href="#">CONTACT US</a>
           <ul class="social-row" id="socialRow"></ul>
         </div>
       </div>
@@ -126,23 +191,18 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a href="#top" class="brand brand--sm">
-        <span class="gs-emblem">
-          <svg class="gs-emblem-svg" viewBox="0 0 128 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><linearGradient id="gsg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d488"/><stop offset="1" stop-color="#b98f3c"/></linearGradient></defs>
-            <path d="M36 28 L31 3 L57 21 Z" fill="url(#gsg3)"/>
-            <path d="M92 28 L97 3 L71 21 Z" fill="url(#gsg3)"/>
-            <path d="M64 15 C93 15 109 31 109 59 C109 93 87 117 64 125 C41 117 19 93 19 59 C19 31 35 15 64 15 Z" fill="#0b0b0e" stroke="url(#gsg3)" stroke-width="4.5"/>
-            <text x="64" y="85" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-weight="800" font-size="50" fill="url(#gsg3)">GS</text>
-          </svg>
-        </span>
-        <span class="wordmark"><b>GS<span class="accent"> GAMING</span></b></span>
-      </a>
+      <div class="footer-brand">
+        <a href="#top" class="brand brand--sm">
+          <img src="../assets/img/gs-logo-horizontal.png" alt="GS Gaming" class="brand-logo">
+        </a>
+        <p class="footer-operator">運営：株式会社ジーンステイト</p>
+      </div>
       <nav class="footer-links">
-        <a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#schedule">SCHEDULE</a><a href="#news">NEWS</a><a href="../esports/">事業について</a>
+        <a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#news">NEWS</a><a href="#sponsors">SPONSORS</a><a href="#contact">CONTACT</a><a href="../esports/">eスポーツ事業</a>
       </nav>
-      <p class="copy">&copy; <span id="year"></span> GS Gaming / Genestate. All rights reserved.</p>
+      <ul class="social-row" id="socialRowFooter"></ul>
     </div>
+    <div class="wrap footer-copy"><p class="copy">&copy; <span id="year"></span> GS Gaming / 株式会社ジーンステイト. All rights reserved.</p></div>
   </footer>
 
   <script src="../assets/js/data.js"></script>
