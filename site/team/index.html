@@ -35,66 +35,29 @@
   </header>
 
   <!-- Hero -->
-  <section class="hero hero--sea" id="top">
+  <section class="hero hero--esports" id="top">
     <div class="hero-bg" aria-hidden="true">
-      <span class="sea-depth"></span>
-      <span class="rays"></span>
-      <div class="whales">
-        <div class="whale whale-far">
-          <svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="wg-far" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e6c877" stop-opacity=".22"/>
-                <stop offset=".55" stop-color="#c9a24b" stop-opacity=".12"/>
-                <stop offset="1" stop-color="#5f4f28" stop-opacity=".08"/>
-              </linearGradient>
-            </defs>
-            <g class="whale-body">
-              <path class="body" fill="url(#wg-far)" d="M70 250 C100 182 196 152 356 152 C540 152 716 168 842 206 C848 212 848 244 842 250 C716 288 540 298 356 298 C232 298 120 288 78 262 C66 256 64 254 70 250 Z"/>
-              <path class="fin" fill="url(#wg-far)" d="M300 266 C286 330 250 372 206 398 C252 382 322 346 358 300 C340 288 318 276 300 266 Z"/>
-              <path class="fluke" fill="url(#wg-far)" d="M822 228 C860 210 900 150 946 120 C930 152 918 184 902 210 C930 220 952 238 970 268 C906 254 864 246 822 232 C812 230 812 230 822 228 Z"/>
-              <path class="groove" d="M96 258 C150 276 210 282 270 280"/>
-              <path class="groove" d="M100 268 C150 286 205 292 262 290"/>
-              <circle class="eye" cx="150" cy="238" r="6"/>
-            </g>
-          </svg>
-        </div>
-        <div class="whale whale-near">
-          <svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="wg-near" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#f0d488" stop-opacity=".40"/>
-                <stop offset=".5" stop-color="#c9a24b" stop-opacity=".20"/>
-                <stop offset="1" stop-color="#5f4f28" stop-opacity=".12"/>
-              </linearGradient>
-            </defs>
-            <g class="whale-body">
-              <path class="body" fill="url(#wg-near)" d="M70 250 C100 182 196 152 356 152 C540 152 716 168 842 206 C848 212 848 244 842 250 C716 288 540 298 356 298 C232 298 120 288 78 262 C66 256 64 254 70 250 Z"/>
-              <path class="fin" fill="url(#wg-near)" d="M300 266 C286 330 250 372 206 398 C252 382 322 346 358 300 C340 288 318 276 300 266 Z"/>
-              <path class="fluke" fill="url(#wg-near)" d="M822 228 C860 210 900 150 946 120 C930 152 918 184 902 210 C930 220 952 238 970 268 C906 254 864 246 822 232 C812 230 812 230 822 228 Z"/>
-              <path class="groove" d="M96 258 C150 276 210 282 270 280"/>
-              <path class="groove" d="M100 268 C150 286 205 292 262 290"/>
-              <path class="groove" d="M108 276 C152 294 200 300 250 298"/>
-              <circle class="eye" cx="150" cy="238" r="7"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <div class="bubbles" aria-hidden="true">
-        <span style="left:18%;--s:5px;--d:15s;--delay:0s"></span>
-        <span style="left:28%;--s:8px;--d:19s;--delay:4s"></span>
-        <span style="left:42%;--s:4px;--d:13s;--delay:2s"></span>
-        <span style="left:55%;--s:7px;--d:21s;--delay:7s"></span>
-        <span style="left:66%;--s:5px;--d:17s;--delay:1s"></span>
-        <span style="left:74%;--s:9px;--d:23s;--delay:9s"></span>
-        <span style="left:85%;--s:4px;--d:14s;--delay:5s"></span>
-        <span style="left:92%;--s:6px;--d:18s;--delay:3s"></span>
-      </div>
-      <canvas class="hero-particles" id="heroParticles"></canvas>
       <span class="glow"></span>
+      <div class="hexring">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g class="h-outer" fill="none" stroke="rgba(230,200,120,.5)" stroke-width="0.4">
+            <polygon points="50,4 89.8,27 89.8,73 50,96 10.2,73 10.2,27"/>
+            <circle cx="50" cy="50" r="44" stroke="rgba(230,200,120,.3)" stroke-dasharray="1 3.5"/>
+          </g>
+          <g class="h-inner" fill="none" stroke="rgba(230,200,120,.32)" stroke-width="0.35">
+            <polygon points="50,16 79.4,33 79.4,67 50,84 20.6,67 20.6,33"/>
+          </g>
+        </svg>
+      </div>
+      <span class="arena"></span>
+      <canvas class="hero-particles" id="heroParticles"></canvas>
       <span class="vignette"></span>
       <span class="grain"></span>
     </div>
+    <span class="hud-c tl" aria-hidden="true"></span>
+    <span class="hud-c tr" aria-hidden="true"></span>
+    <span class="hud-c bl" aria-hidden="true"></span>
+    <span class="hud-c br" aria-hidden="true"></span>
     <div class="wrap hero-inner">
       <p class="hero-eyebrow intro intro-1"><span class="tick"></span>GENESTATE &nbsp;/&nbsp; PRO e-SPORTS TEAM</p>
       <h1 class="hero-title intro intro-2">
