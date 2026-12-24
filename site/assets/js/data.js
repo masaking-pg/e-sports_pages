@@ -15,9 +15,9 @@ const SITE_DATA = {
 
   /* 画像は assets/img/members/ に置き image に相対パスを指定。無ければ頭文字表示 */
   members: [
-    { name: "Maika",  kana: "マイカ", role: "Player", accent: "#c9a24b", image: "../assets/img/members/maika.png",  socials: { x: "#", twitch: "#", youtube: "#" } },
-    { name: "R1yon",  kana: "リョン", role: "Player", accent: "#c9a24b", image: "../assets/img/members/r1yon.png",  socials: { x: "#", twitch: "#", youtube: "#" } },
-    { name: "tarawo", kana: "タラヲ", role: "Player", accent: "#c9a24b", image: "../assets/img/members/tarawo.png", socials: { x: "#", twitch: "#", youtube: "#" } },
+    { name: "Maika",  kana: "マイカ", role: "Player", accent: "#c9a24b", image: "../assets/img/members/maika.webp",  socials: { x: "#", twitch: "#", youtube: "#" } },
+    { name: "R1yon",  kana: "リョン", role: "Player", accent: "#c9a24b", image: "../assets/img/members/r1yon.webp",  socials: { x: "#", twitch: "#", youtube: "#" } },
+    { name: "tarawo", kana: "タラヲ", role: "Player", accent: "#c9a24b", image: "../assets/img/members/tarawo.webp", socials: { x: "#", twitch: "#", youtube: "#" } },
   ],
 
   news: [

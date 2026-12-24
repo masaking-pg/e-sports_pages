@@ -47,31 +47,21 @@
         const photo = hasImg
           ? `<img src="${m.image}" alt="${m.name}" loading="lazy"
                   onerror="this.closest('.member-card').classList.add('no-img')">
-             <div class="member-fallback">
-               <span class="member-initial">${initial}</span>
-               <div class="member-info">
-                 <span class="member-role">${m.role || "Player"}</span>
-                 <div class="member-name">${m.name || ""}</div>
-                 <div class="member-kana">${m.kana || ""}</div>
-               </div>
-             </div>`
-          : `<div class="member-fallback">
-               <span class="member-initial">${initial}</span>
-               <div class="member-info">
-                 <span class="member-role">${m.role || "Player"}</span>
-                 <div class="member-name">${m.name || ""}</div>
-                 <div class="member-kana">${m.kana || ""}</div>
-               </div>
-             </div>`;
+             <div class="member-fallback"><span class="member-initial">${initial}</span></div>`
+          : `<div class="member-fallback"><span class="member-initial">${initial}</span></div>`;
         return `
           <article class="member-card ${hasImg ? "" : "no-img"}" data-reveal>
             <div class="member-photo">
               <span class="member-index">${idx}</span>
+              <span class="member-role">${m.role || "Player"}</span>
               ${photo}
               <span class="member-accent-bar"></span>
             </div>
             <div class="member-foot">
-              <span class="member-role">${m.role || "Player"}</span>
+              <div class="member-id">
+                <span class="member-name">${m.name || ""}</span>
+                <span class="member-kana">${m.kana || ""}</span>
+              </div>
               <div class="member-socials">${socials}</div>
             </div>
           </article>`;
